@@ -27,87 +27,90 @@
           </menu>
         </nav>
       </header>
-      <h2 class="pt-4">Sign Up</h2>
-      <form id="form-signup" class="row g-3">
-        <div class="col-12">
-          <label for="username" class="form-label">Username</label>
-          <input
-            type="text"
-            name="username"
-            id="username"
-            class="form-control"
-            placeholder="Username"
-            required
-          />
-        </div>
-        <div class="col-12">
-          <label for="password" class="form-label">Password</label>
-          <input
-            type="password"
-            name="password"
-            id="password"
-            class="form-control"
-            placeholder="Password"
-            required
-          />
-        </div>
-        <div class="col-md-6">
-          <label for="firstname" class="form-label">Firstname</label>
-          <input
-            type="text"
-            name="firstname"
-            id="firstname"
-            class="form-control"
-            placeholder="Firstname"
-            required
-          />
-        </div>
-        <div class="col-md-6">
-          <label for="lastname" class="form-label">Lastname</label>
-          <input
-            type="text"
-            name="lastname"
-            id="lastname"
-            class="form-control"
-            placeholder="Lastname"
-            required
-          />
-        </div>
-        <div class="col-12">
-          <button type="submit" class="btn btn-primary">Create Account</button>
-        </div>
-      </form>
+      <main style="display: none;">
+        <h2 class="pt-4">Sign Up</h2>
+        <form id="form-signup" class="row g-3">
+          <div class="col-12">
+            <label for="username" class="form-label">Username</label>
+            <input
+              type="text"
+              name="username"
+              id="username"
+              class="form-control"
+              placeholder="Username"
+              required
+            />
+          </div>
+          <div class="col-12">
+            <label for="password" class="form-label">Password</label>
+            <input
+              type="password"
+              name="password"
+              id="password"
+              class="form-control"
+              placeholder="Password"
+              required
+            />
+          </div>
+          <div class="col-md-6">
+            <label for="firstname" class="form-label">Firstname</label>
+            <input
+              type="text"
+              name="firstname"
+              id="firstname"
+              class="form-control"
+              placeholder="Firstname"
+              required
+            />
+          </div>
+          <div class="col-md-6">
+            <label for="lastname" class="form-label">Lastname</label>
+            <input
+              type="text"
+              name="lastname"
+              id="lastname"
+              class="form-control"
+              placeholder="Lastname"
+              required
+            />
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary">Create Account</button
+            >
+          </div>
+        </form>
 
-      <hr />
+        <hr />
 
-      <h2>Log In</h2>
-      <form id="form-login" class="row g-3">
-        <div class="col-12">
-          <label for="username" class="form-label">Username</label>
-          <input
-            type="text"
-            name="username"
-            id="username"
-            class="form-control"
-            placeholder="Username"
-            required
-          />
-        </div>
-        <div class="col-12">
-          <label for="password" class="form-label">Password</label>
-          <input
-            type="password"
-            name="password"
-            id="password"
-            class="form-control"
-            placeholder="Password"
-            required
-          />
-        </div>
-        <div class="col-12">
-          <button type="submit" class="btn btn-primary">Log In</button>
-        </div>
-      </form>
+        <h2>Log In</h2>
+        <form id="form-login" class="row g-3">
+          <div class="col-12">
+            <label for="username" class="form-label">Username</label>
+            <input
+              type="text"
+              name="username"
+              id="username"
+              class="form-control"
+              placeholder="Username"
+              required
+            />
+          </div>
+          <div class="col-12">
+            <label for="password" class="form-label">Password</label>
+            <input
+              type="password"
+              name="password"
+              id="password"
+              class="form-control"
+              placeholder="Password"
+              required
+            />
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary">Log In</button>
+          </div>
+        </form>
+      </main>
     </div>
 
     <style>
@@ -213,6 +216,27 @@
           console.error(err);
         }
       });
+
+      // Check login
+      const checkAccount = async () => {
+        try {
+          const res = await fetch("http://localhost:3500/users/check-auth", {
+            credentials: "include",
+          });
+          const data = await res.json();
+          if (res.ok) {
+            window.location.href = "/profile";
+            return;
+          }
+          const forms = document.querySelector("main") as HTMLDivElement;
+          forms.style.display = "block";
+          console.log(data);
+        } catch (err) {
+          console.error(err);
+        }
+      };
+
+      checkAccount();
     </script>
   </body>
 </html>
